@@ -1,0 +1,20 @@
+# 构建产物
+bin/
+obj/
+dist/
+publish/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# 系统与临时文件
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# 测试输出
+TestResults/
