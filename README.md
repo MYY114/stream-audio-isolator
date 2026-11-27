@@ -144,7 +144,7 @@ Windows 那个未公开接口 `IAudioPolicyConfigFactory` 在部分系统上根�
 
 ## 构建
 
-需要 .NET 8 SDK。
+需要 .NET 8 SDK。要生成安装包，还需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)。
 
 ```powershell
 # 自包含单文件，产物在 dist/
@@ -152,17 +152,17 @@ Windows 那个未公开接口 `IAudioPolicyConfigFactory` 在部分系统上根�
 
 # 依赖系统 .NET 运行时，体积更小
 .\build.ps1 -FrameworkDependent
+
+# 连安装包和便携 zip 一起出
+.\build.ps1 -Installer
 ```
 
-或者直接：
+`-Installer` 会调用 `installer\StreamAudioIsolator.iss`，额外产出：
 
-```powershell
-dotnet publish src/StreamAudioIsolator/StreamAudioIsolator.csproj `
-  -c Release -r win-x64 --self-contained true `
-  -p:PublishSingleFile=true `
-  -p:IncludeNativeLibrariesForSelfExtract=true `
-  -o dist
-```
+- `dist\StreamAudioIsolator-Setup-<版本>.exe` — Inno Setup 安装包，中文界面，带卸载入口
+- `dist\StreamAudioIsolator-<版本>-win-x64.zip` — exe + README + LICENSE 便携包
+
+脚本会自动找 ISCC：先看 PATH，再依次找 `%LOCALAPPDATA%\Programs\Inno Setup 6`、`Program Files (x86)`、`Program Files`。
 
 ## 目录结构
 
