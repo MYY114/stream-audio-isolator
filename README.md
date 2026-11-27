@@ -60,7 +60,10 @@ flowchart LR
 
 ### 2. 跑起来
 
-从 [Releases](../../releases) 下载 `StreamAudioIsolator.exe`，双击。
+从 [Releases](../../releases) 二选一：
+
+- `StreamAudioIsolator-Setup-1.0.0.exe` — 双击安装，带快捷方式和卸载入口
+- `StreamAudioIsolator-1.0.0-win-x64.zip` — 解压即用，绿色免安装
 
 首次启动会自动挑好端点：虚拟声卡 → 采集端点，真实耳机 → 耳机。确认一下，点「开启直播模式」。
 
